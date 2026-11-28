@@ -1,0 +1,30 @@
+/* 1. Latar halaman: gradasi lavender yang tetap saat di-scroll */
+body {
+  background: linear-gradient(180deg, #E9E5FB 0%, #F6F5FC 38%, #F6F5FC 100%);
+  background-attachment: fixed;
+}
+
+/* 2. Garis fokus saat memakai keyboard (Tab) */
+:focus-visible {
+  outline: 2px solid #7C5CFA;
+  outline-offset: 3px;
+}
+
+/* 3. Sembunyikan scrollbar pada carousel */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* 4. Animasi melayang untuk gambar hero (dimatikan jika pengguna memilih "kurangi gerakan") */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50%      { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+  }
+  .bob { animation: bob 6s ease-in-out infinite; }
+}
+
+/* 5. Latar gelap buram di belakang jendela detail */
+dialog::backdrop {
+  background: rgba(22, 21, 43, 0.55);
+  backdrop-filter: blur(4px);
+}
